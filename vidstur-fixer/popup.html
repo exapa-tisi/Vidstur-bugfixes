@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Vidstur Fixer</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#ddd, #3a3a3a); --dim: light-dark(#5f5f5f, #a8a8a8); }
+  body { width: 320px; margin: 0; padding: 14px 16px; font: 14px/1.4 system-ui, sans-serif; background: light-dark(#fff, #181818); color: light-dark(#111, #eee); }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  h2 { font-size: 13px; margin: 14px 0 4px; }
+  label { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  small { color: var(--dim); font-size: 12px; grid-column: 1; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: #0080f7; margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; max-height: 130px; overflow: auto; font-size: 12px; color: var(--dim); }
+  li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  p { font-size: 12px; color: var(--dim); margin: 10px 0 0; }
+</style>
+<h1>Vidstur Fixer</h1>
+<label>Playback fixes<input type="checkbox" id="playback"><small>Stops videos pausing or muting themselves when you press play</small></label>
+<label>Recover broken videos<input type="checkbox" id="recover"><small>Retries failed downloads, decode errors and stalls</small></label>
+<label>Lighter watch page<input type="checkbox" id="sidebar"><small>Limits the sidebar, which otherwise loads every video on the site</small></label>
+<label>Videos in the sidebar<select id="sidebarMax"><option>30</option><option>60</option><option>120</option><option>250</option></select></label>
+<label>Network fixes<input type="checkbox" id="network"><small>Retries dropped requests and pauses live-list refreshes in background tabs</small></label>
+<label>Open videos in new tabs<input type="checkbox" id="newtab"><small>Makes middle-click and Ctrl+click work on videos</small></label>
+<h2>Fixed on this page</h2>
+<ul id="log"></ul>
+<p>Reload the Vidstur page after changing a setting.</p>
+<script src="popup.js"></script>
+</html>

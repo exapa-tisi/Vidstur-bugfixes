@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Vidstur Fixer",
+  "version": "1.0.0",
+  "description": "Unofficial fixes for Vidstur playback failures, unwanted pausing and slow watch pages.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "icons": { "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Vidstur Fixer" },
+  "content_scripts": [
+    {
+      "matches": ["https://vidstur.com/*"],
+      "js": ["page.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://vidstur.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
